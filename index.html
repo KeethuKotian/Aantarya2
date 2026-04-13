@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roopa Vinyasa | Elite Access</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Syncopate:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+  <body>
+    <canvas id="binaryCanvas"></canvas>
+    <div id="torch-overlay"></div>
+
+    <!-- transition screen for round 2 instructions -->
+    <div id="transition-screen">
+      <div class="instruction-box">
+        <h1 class="title">Round 2: Roopa Vinyasa</h1>
+        <h2 class="subtitle">(Web Mirror)</h2>
+
+        <div class="divider"></div>
+
+        <p class="line">You are entering the second phase of Roopa Vinyasa.</p>
+
+        <p class="line">A layout will be presented to you.</p>
+
+        <p class="line highlight">
+          Your task is to replicate it as accurately as possible.
+        </p>
+
+        <p class="line small">
+          Focus on structure, spacing, alignment and styling.
+        </p>
+
+        <p class="line bonus">
+          ✨ Bonus points for animations, effects, and responsive design.
+        </p>
+
+        <button id="start-round">ENTER ROUND</button>
+      </div>
+    </div>
+
+    <div class="intro">
+      <div class="intro-content">
+        <div class="logo-scanner">
+          <img src="antharya.png" class="intro-logo" />
+          <div class="scan-line"></div>
+        </div>
+        <h2 class="t-load">ROOPA VINYASA</h2>
+        <div class="status-line t-load">
+          <span>ROUND 1</span> • <span>20 MINUTES</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-container">
+      <div class="card" id="tiltCard">
+        <div class="card-header">
+          <span class="round-tag">EST. ROUND 01</span>
+          <img
+            src="antharya.png"
+            class="form-logo"
+            style="
+              width: 200px;
+              margin-bottom: 10px;
+              filter: drop-shadow(0 0 10px var(--neon));
+            "
+          />
+          <h3>VIRTUAL TERMINAL</h3>
+        </div>
+
+        <div class="input-section">
+          <div class="field">
+            <span class="icon">SET NO.</span>
+            <input
+              type="text"
+              id="set"
+              placeholder="Enter set (1-4)"
+              title="Enter the set number given in your code sheet"
+            />
+          </div>
+          <div class="field password-wrapper">
+            <span class="icon">KEY</span>
+            <input type="password" placeholder="ACCESS CODE" id="pass" />
+            <button type="button" id="togglePass" class="eye-btn">
+              <svg
+                id="eyeIcon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                ></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="check()" class="cyber-button">
+          <span class="btn-content">AUTHENTICATE</span>
+        </button>
+
+        <div
+          id="status-msg"
+          style="margin-top: 15px; font-size: 12px; letter-spacing: 2px"
+        ></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

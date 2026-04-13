@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antarya</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      (function () {
+        if (localStorage.getItem("logged") !== "true") {
+          window.location.replace("../index.html");
+        }
+      })();
+
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      document.addEventListener("keydown", function (e) {
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key)) ||
+          (e.ctrlKey && e.key === "U")
+        ) {
+          e.preventDefault();
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <header class="header">
+      <nav class="nav">
+        <div class="heading">
+          <h1>Aantarya 2.0</h1>
+          <h3 style="color: rgb(184, 183, 181)">(Games & Rules)</h3>
+        </div>
+        <div class="rounds">
+          <button>Decode</button>
+          <button>Web Mirror</button>
+        </div>
+      </nav>
+    </header>
+    <section class="cards">
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Pramukha Suthradara</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Indviduals event(1 participant)</li>
+              <li>Multiple rounds will be conducted</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Roopa Vinyasa</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Team size:2 members</li>
+              <li>Required skills:HTML,CSS,JS</li>
+              <li>Systems will be provided</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Medhaastra</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Team size:2 members</li>
+              <li>Languages:C,JAVA,PYTHON</li>
+              <li>Systems will be provided</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Medhavi</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Team size:2 members</li>
+              <li>Multiple rounds will be conducted</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Kreedaa</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Team size:2 members</li>
+              <li>No internet willbe provided</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Chakravyuha</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Team size:2 members</li>
+              <li>Use of phones,internet prohibited</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Navansh</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Team size:2 members</li>
+              <li>Laptop is mandatory</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Thathvika</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Individual event(1 Participant)</li>
+              <li>Theme will be announced at time of registration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="flip(this)">
+        <div class="card-inner">
+          <div class="card-front">Nrithyanjali</div>
+          <div class="card-back">
+            <h3>Rules & Guideines</h3>
+            <br />
+            <ul>
+              <li>Team size:min 4 and max 6 members</li>
+              <li>Time limit: 3+1 minutes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">Thank You For Your Participation</footer>
+    <script>
+      function flip(card) {
+        card.classList.toggle("is-flipped");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+:root {
+    --neon: #ff3c00;
+    --cyber-blue: #00f2ff;
+    --primary: #ff3c00;
+    --bg: #050505;
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+body, html {
+    margin: 0; padding: 0;
+    background: #020202;
+    font-family: 'Orbitron', sans-serif;
+    height: 100vh; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+}
+
+/* FIX: Layers */
+#binaryCanvas { position: fixed; inset: 0; z-index: -1; opacity: 0.3; }
+
+#torch-overlay {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(circle 180px at var(--x, 50%) var(--y, 50%), transparent 0%, rgba(0,0,0,0.98) 100%);
+}
+
+.login-container { z-index: 10; perspective: 1000px; opacity: 0; position: relative; }
+
+/* Existing UI Styles */
+.intro { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; color:white; }
+.intro-logo { width: 120px; filter: drop-shadow(0 0 15px var(--primary)); }
+.scan-line { position: absolute; top: 0; left: 25%; width: 50%; height: 2px; background: var(--primary); box-shadow: 0 0 15px var(--primary); animation: scan 2s ease-in-out infinite; }
+
+@keyframes scan { 0%, 100% { top: 0%; } 50% { top: 100%; } }
+
+.card {
+    background: var(--glass); backdrop-filter: blur(25px);
+    border: 1px solid var(--primary);
+    padding: 40px; border-radius: 2px; width: 350px;
+    transform-style: preserve-3d; box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+
+.card-header{
+    color:var(--neon)
+}
+
+.field { display: flex; align-items: center; background: rgba(0,0,0,0.6); margin-bottom: 15px; border-left: 3px solid var(--neon); }
+.icon { padding: 10px; font-size: 12px; color: var(--neon); }
+input { background: transparent; border: none; padding: 15px; color: white; width: 100%; outline: none; font-family: 'Orbitron'; }
+
+.cyber-button { width: 100%; padding: 15px; background: transparent; border: 1px solid var(--neon); color: var(--neon); font-weight: 900; cursor: pointer; transition: 0.3s; }
+.cyber-button:hover { background: var(--neon); color: black; box-shadow: 0 0 30px var(--neon); }
+
+/* SUCCESS SCREEN STYLES */
+#transition-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #0a0a0a, var(--bg));
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  color: white;
+}
+
+/* Box */
+.instruction-box {
+  max-width: 600px;
+  padding: 35px;
+  text-align: center;
+  background: var(--glass);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 60, 0, 0.3);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px rgba(255, 60, 0, 0.15);
+}
+
+/* Title */
+.title {
+  color: var(--neon);
+  text-shadow: 0 0 10px var(--neon);
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: var(--cyber-blue);
+  margin-bottom: 15px;
+}
+
+/* Divider */
+.divider {
+  height: 2px;
+  width: 60%;
+  margin: 15px auto;
+  background: linear-gradient(to right, transparent, var(--cyber-blue), transparent);
+}
+
+/* Text */
+.line {
+  color: #ccc;
+  margin: 8px 0;
+}
+
+.highlight {
+  color: var(--neon);
+}
+
+.small {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.bonus {
+  color: var(--cyber-blue);
+  font-size: 0.9rem;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+/* Button */
+#start-round {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, var(--neon), var(--cyber-blue));
+  color: black;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#start-round:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--cyber-blue);
+}
+
+
+.eye-btn {
+    background: transparent;
+    border: none;
+    color: var(--neon); /* Matches your theme */
+    cursor: pointer;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+    opacity: 0.6;
+}
+
+.eye-btn:hover {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px var(--neon));
+}
+
+.eye-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Hide the default Edge/Chrome password reveal if it ever appears */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}

@@ -1,0 +1,197 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: black;
+}
+.nav .heading{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nav .rounds{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+.rounds button{
+    padding: 10px 30px;
+    font-size: 1rem;
+    color: #00f5ff;
+    background-color: transparent;
+    border: 2px solid #00f5ff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.rounds button:hover {
+    background-color: #00f5ff;
+    color: black;
+    border-color: aqua;
+    box-shadow: 0px 0px 10px #00f5ff;
+}
+
+.cards {
+    background: linear-gradient(to bottom, #4e05a8, #690dda, #de3df0, #f62bf9);
+    background: radial-gradient(circle at 100%,
+            #ce3fb1,
+            #9e2af0 30%,
+            #090979 70%,
+            #200024 100%,
+        );
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-attachment: fixed;
+    min-height: 80vh;
+    background-size: cover;
+    color: #ffffff;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(325px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    margin: 0 auto;
+    width: 100%;
+    perspective: 1000px;
+}
+
+.nav {
+    box-sizing: border-box;
+    text-align: center;
+    height: 10vh;
+    width: 100%;
+}
+
+.heading h1 {
+    letter-spacing: 4px;
+    font-weight: bold;
+    color: #00f5ff;
+    text-shadow: 0px 0px 10px rgba(0, 245, 255, 0.5), 0 0 20px rgba(0, 245, 255, 0.2);
+}
+
+@media screen and (max-width: 600px) {
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+   
+    .nav {
+        flex-direction: column;
+                height: 18vh;
+
+    }
+    .heading h1{
+        letter-spacing: 2px;
+    }
+    .rounds button{
+            padding: 5px 16px;
+
+    }
+    .cards {
+        background: linear-gradient(to bottom, #4e05a8, #690dda, #de3df0, #f62bf9);
+        background-attachment: fixed;
+        background-size: cover;
+    }
+}
+
+.card {
+    position: relative;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0px 0px 10px grey;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-front {
+    background: rgba(255, 255, 255, 0.03);
+    color: #27057096;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.card-back {
+    background: rgba(0, 245, 255, 0.05);
+    color: #00f5ff;
+    font-size: 1rem;
+    background-color: black;
+    box-shadow: 0px 0px 10px aqua;
+    font-weight: 500;
+    transform: rotateY(180deg);
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 0px 30px rgba(193, 213, 214, 0.938);
+    color: #00f5ff;
+    border-color: #00f5ff;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent, rgba(255, 255, 255, 0.5), transparent);
+    transition: 0.5s;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+.footer {
+    padding: 10px;
+    flex-shrink: 1;
+    font-size: 1rem;
+    color: rgba(229, 222, 222, 0.785);
+    background: rgb(38, 32, 32);
+    text-align: center;
+}
